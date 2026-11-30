@@ -1,0 +1,19 @@
+module traffic_light (
+  input  logic clk, rst_n,
+  output logic [1:0] light   // 00 red, 01 green, 10 yellow
+);
+  typedef enum logic [1:0] {RED, GREEN, YELLOW} state_t;
+  state_t s;
+  logic [2:0] cnt;
+  always_ff @(posedge clk or negedge rst_n)
+    if (!rst_n) begin s <= RED; cnt <= 0; end
+    else begin
+      cnt <= cnt + 1;
+      unique case (s)
+        RED:    if (cnt == 3'd4) begin s <= GREEN;  cnt <= 0; end
+        GREEN:  if (cnt == 3'd4) begin s <= YELLOW; cnt <= 0; end
+        YELLOW: if (cnt == 3'd1) begin s <= RED;    cnt <= 0; end
+      endcase
+    end
+  assign light = (s == RED) ? 2'b00 : (s == GREEN) ? 2'b01 : 2'b10;
+endmodule
