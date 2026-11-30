@@ -1,0 +1,22 @@
+module tb_mux8;
+    logic [7:0] d;
+    logic [2:0] sel;
+    logic       y;
+
+    mux8 dut (.*);
+
+    initial begin
+        $dumpfile("wave.vcd");
+        $dumpvars(0, tb_mux8);
+
+        d = 8'b1011_0100;
+        for (int s = 0; s < 8; s++) begin
+            sel = s[2:0];
+            #5;
+            $display("d=%b sel=%0d -> y=%b (exp %b)", d, sel, y, d[sel]);
+            assert (y === d[sel])
+                else $error("Mismatch at sel=%0d: got %b, expected %b", sel, y, d[sel]);
+        end
+
+        $finish;
+    end
