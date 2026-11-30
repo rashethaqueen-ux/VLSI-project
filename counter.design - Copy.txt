@@ -1,0 +1,10 @@
+module updown (
+  input  logic clk, rst_n, up,
+  output logic [3:0] count
+);
+  always_ff @(posedge clk or negedge rst_n)
+    if (!rst_n) count <= 4'd0;
+    else        count <= up ? count + 4'd1 : count - 4'd1;
+endmodule
+
+
